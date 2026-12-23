@@ -1,0 +1,103 @@
+name: Render Ang Huling Sundo (v8, 30fps 1080p, 16x Parallel)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'v8_render/**', '.github/workflows/render-v8.yml' ]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Chromium + websockets
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium-browser ffmpeg libnss3 libgbm1 libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 || sudo apt-get install -y -qq chromium ffmpeg libnss3 libgbm1 libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2
+          pip install --quiet websockets
+
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          TOTAL_FRAMES=2590
+          NUM_CHUNKS=16
+          PER=$(( (TOTAL_FRAMES + NUM_CHUNKS - 1) / NUM_CHUNKS ))
+          START=$(( ${{ matrix.chunk }} * PER ))
+          END=$(( START + PER ))
+          if [ $END -gt $TOTAL_FRAMES ]; then END=$TOTAL_FRAMES; fi
+          echo "Rendering frames $START .. $END"
+          cd v8_render && python3 render_chunk.py ../chunk_frames 30 $START $END
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: chunk_frames/*.jpg
+          retention-days: 3
+
+  stitch:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: all_chunks
+          pattern: chunk-*
+          merge-multiple: true
+
+      - name: Install ffmpeg & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Verify all 2590 frames present
+        run: |
+          python3 -c "
+          from pathlib import Path
+          missing = [i for i in range(2590) if not Path(f'all_chunks/f{i:05d}.jpg').exists()]
+          print('Missing count:', len(missing), missing[:20])
+          assert len(missing) == 0, f'Missing {len(missing)} frames!'
+          "
+
+      - name: Encode 30fps 1080x1920 MP4 with ASS captions & mixed audio
+        run: |
+          ffmpeg -y -framerate 30 -start_number 0 -i all_chunks/f%05d.jpg \
+            -i v8_render/mixed_audio.m4a \
+            -map 0:v -map 1:a \
+            -vf "ass=v8_render/captions.ass" \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 \
+            -c:a aac -b:a 160k -ar 44100 -ac 2 \
+            -movflags +faststart -t 86.333 \
+            ang_huling_sundo_v8_1080p.mp4
+
+      - name: Verify MP4 & extract QA contact sheet
+        run: |
+          ffprobe -v error -show_format -show_streams ang_huling_sundo_v8_1080p.mp4 | tee ffprobe.txt
+          ffmpeg -y -i ang_huling_sundo_v8_1080p.mp4 -vf "fps=1/12,scale=360:-1,tile=4x2" -frames:v 1 qa_sheet.jpg
+          ffmpeg -i ang_huling_sundo_v8_1080p.mp4 -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume" | tee audio_levels.txt || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ang-huling-sundo-v8-mp4
+          path: |
+            ang_huling_sundo_v8_1080p.mp4
+            ffprobe.txt
+            qa_sheet.jpg
+            audio_levels.txt
+          retention-days: 7
+          if-no-files-found: error

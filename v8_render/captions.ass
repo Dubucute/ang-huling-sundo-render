@@ -1,0 +1,89 @@
+[Script Info]
+Title: Ang Huling Sundo sa Gate - Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,56,&H00FFFFFF,&H00FFFFFF,&H001A1018,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,40,40,548,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.02,Cap,,0,0,0,,Naalala mo
+Dialogue: 0,0:00:01.02,0:00:01.57,Cap,,0,0,0,,pa ba 'yong
+Dialogue: 0,0:00:01.57,0:00:03.06,Cap,,0,0,0,,uwian sa elementarya
+Dialogue: 0,0:00:03.06,0:00:03.70,Cap,,0,0,0,,kapag biglang
+Dialogue: 0,0:00:03.97,0:00:04.73,Cap,,0,0,0,,bumuhos ang
+Dialogue: 0,0:00:04.73,0:00:05.80,Cap,,0,0,0,,malakas na ulan?
+Dialogue: 0,0:00:06.57,0:00:07.37,Cap,,0,0,0,,Isa-isa nang
+Dialogue: 0,0:00:07.37,0:00:08.22,Cap,,0,0,0,,sinusundo ang mga
+Dialogue: 0,0:00:08.22,0:00:09.01,Cap,,0,0,0,,kaklase mo
+Dialogue: 0,0:00:09.01,0:00:09.51,Cap,,0,0,0,,sa waiting shed.
+Dialogue: 0,0:00:10.62,0:00:11.51,Cap,,0,0,0,,Hanggang sa halos
+Dialogue: 0,0:00:11.51,0:00:12.17,Cap,,0,0,0,,ikaw na lang
+Dialogue: 0,0:00:12.17,0:00:12.79,Cap,,0,0,0,,ang natira,
+Dialogue: 0,0:00:13.62,0:00:14.15,Cap,,0,0,0,,yakap ang
+Dialogue: 0,0:00:14.15,0:00:15.13,Cap,,0,0,0,,mabigat mong bag
+Dialogue: 0,0:00:15.65,0:00:16.31,Cap,,0,0,0,,at basa ang
+Dialogue: 0,0:00:16.31,0:00:17.19,Cap,,0,0,0,,gilid ng sapatos.
+Dialogue: 0,0:00:18.04,0:00:18.48,Cap,,0,0,0,,Hala...
+Dialogue: 0,0:00:19.13,0:00:19.75,Cap,,0,0,0,,baka hindi
+Dialogue: 0,0:00:19.75,0:00:20.13,Cap,,0,0,0,,na ako
+Dialogue: 0,0:00:20.13,0:00:20.99,Cap,,0,0,0,,masundo ni Papa.
+Dialogue: 0,0:00:23.56,0:00:24.16,Cap,,0,0,0,,Pero bigla
+Dialogue: 0,0:00:24.16,0:00:24.67,Cap,,0,0,0,,mong narinig
+Dialogue: 0,0:00:24.67,0:00:25.43,Cap,,0,0,0,,ang pamilyar na
+Dialogue: 0,0:00:25.43,0:00:25.90,Cap,,0,0,0,,boses sa
+Dialogue: 0,0:00:25.90,0:00:26.56,Cap,,0,0,0,,gitna ng ulan,
+Dialogue: 0,0:00:27.40,0:00:27.87,Cap,,0,0,0,,may dalang
+Dialogue: 0,0:00:27.87,0:00:29.02,Cap,,0,0,0,,isang lumang payong
+Dialogue: 0,0:00:29.02,0:00:29.53,Cap,,0,0,0,,na itim.
+Dialogue: 0,0:00:30.65,0:00:31.09,Cap,,0,0,0,,Anak!
+Dialogue: 0,0:00:32.14,0:00:32.75,Cap,,0,0,0,,Pasensya na,
+Dialogue: 0,0:00:32.75,0:00:33.67,Cap,,0,0,0,,natagalan si Papa.
+Dialogue: 0,0:00:34.36,0:00:34.78,Cap,,0,0,0,,Halika na,
+Dialogue: 0,0:00:34.78,0:00:35.31,Cap,,0,0,0,,basa ka na.
+Dialogue: 0,0:00:36.25,0:00:36.79,Cap,,0,0,0,,Ibinigay
+Dialogue: 0,0:00:36.79,0:00:37.46,Cap,,0,0,0,,niya sa iyo
+Dialogue: 0,0:00:37.46,0:00:37.99,Cap,,0,0,0,,ang malaking
+Dialogue: 0,0:00:37.99,0:00:39.00,Cap,,0,0,0,,bahagi ng payong,
+Dialogue: 0,0:00:39.00,0:00:39.78,Cap,,0,0,0,,kahit basang-basa
+Dialogue: 0,0:00:39.78,0:00:40.58,Cap,,0,0,0,,na ang kalahati
+Dialogue: 0,0:00:40.58,0:00:41.46,Cap,,0,0,0,,ng balikat niya.
+Dialogue: 0,0:00:42.44,0:00:42.75,Cap,,0,0,0,,Pa,
+Dialogue: 0,0:00:43.02,0:00:43.45,Cap,,0,0,0,,basa na
+Dialogue: 0,0:00:43.45,0:00:43.97,Cap,,0,0,0,,po kayo.
+Dialogue: 0,0:00:45.09,0:00:45.94,Cap,,0,0,0,,Ngumiti lang siya
+Dialogue: 0,0:00:45.94,0:00:46.82,Cap,,0,0,0,,habang iniaabot
+Dialogue: 0,0:00:46.82,0:00:47.58,Cap,,0,0,0,,ang paborito
+Dialogue: 0,0:00:47.58,0:00:48.12,Cap,,0,0,0,,mong tinapay
+Dialogue: 0,0:00:48.12,0:00:48.69,Cap,,0,0,0,,na nakabalot
+Dialogue: 0,0:00:48.69,0:00:49.38,Cap,,0,0,0,,pa sa supot.
+Dialogue: 0,0:00:50.67,0:00:51.13,Cap,,0,0,0,,Okay lang
+Dialogue: 0,0:00:51.13,0:00:51.54,Cap,,0,0,0,,'yan, anak.
+Dialogue: 0,0:00:52.16,0:00:52.95,Cap,,0,0,0,,Ang mahalaga,
+Dialogue: 0,0:00:53.27,0:00:54.09,Cap,,0,0,0,,hindi ka magkasakit.
+Dialogue: 0,0:00:55.91,0:00:56.57,Cap,,0,0,0,,Ngayon,
+Dialogue: 0,0:00:56.89,0:00:57.60,Cap,,0,0,0,,kaya mo nang
+Dialogue: 0,0:00:57.60,0:00:58.39,Cap,,0,0,0,,mag-commute mag-isa.
+Dialogue: 0,0:00:59.43,0:01:00.08,Cap,,0,0,0,,May sarili
+Dialogue: 0,0:01:00.08,0:01:00.51,Cap,,0,0,0,,ka nang payong.
+Dialogue: 0,0:01:01.81,0:01:03.03,Cap,,0,0,0,,Pero paminsan-minsan,
+Dialogue: 0,0:01:04.00,0:01:04.55,Cap,,0,0,0,,kapag biglang
+Dialogue: 0,0:01:04.55,0:01:05.30,Cap,,0,0,0,,umuulan sa
+Dialogue: 0,0:01:05.30,0:01:06.19,Cap,,0,0,0,,labas ng opisina,
+Dialogue: 0,0:01:07.16,0:01:07.92,Cap,,0,0,0,,napapatingin ka pa
+Dialogue: 0,0:01:07.92,0:01:08.53,Cap,,0,0,0,,rin sa gate...
+Dialogue: 0,0:01:09.80,0:01:10.98,Cap,,0,0,0,,umaasang marinig ulit:
+Dialogue: 0,0:01:12.35,0:01:12.75,Cap,,0,0,0,,Anak,
+Dialogue: 0,0:01:13.81,0:01:14.26,Cap,,0,0,0,,halika na.
+Dialogue: 0,0:01:15.26,0:01:15.95,Cap,,0,0,0,,Uwi na tayo.
+Dialogue: 0,0:01:19.79,0:01:20.42,Cap,,0,0,0,,Hindi pala
+Dialogue: 0,0:01:20.42,0:01:20.90,Cap,,0,0,0,,'yong ulan ang
+Dialogue: 0,0:01:20.90,0:01:21.81,Cap,,0,0,0,,nakakatakot noon...
+Dialogue: 0,0:01:23.25,0:01:24.46,Cap,,0,0,0,,kundi 'yong araw
+Dialogue: 0,0:01:24.79,0:01:25.34,Cap,,0,0,0,,na wala nang
+Dialogue: 0,0:01:25.34,0:01:26.26,Cap,,0,0,0,,magsusundo sa atin.

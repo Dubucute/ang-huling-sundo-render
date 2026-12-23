@@ -196,7 +196,7 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "./three.module.js"
       }
     }
   </script>
@@ -5450,6 +5450,12 @@
     function poseArmsDownKeepFront(rig) {
       rig.armBack.sh.rotation.z = -0.10; rig.armBack.el.rotation.z = 0.20;
     }
+
+
+    // Deterministic frame render hook for offline CDP chunk capture (taho_v6 pattern)
+    window.__renderFrameAt = (s) => {
+      window.seek(s);
+    };
 
     window.__CAPS = CAPTIONS;
     window.__scene = schoolScene;
