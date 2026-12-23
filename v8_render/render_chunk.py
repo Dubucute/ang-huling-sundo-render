@@ -15,7 +15,7 @@ W, H = 1080, 1920
 
 CHROME_BIN = os.environ.get('CHROME_BIN', '')
 if not CHROME_BIN:
-    for cand in ('/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'):
+    for cand in ('/usr/bin/google-chrome', '/opt/google/chrome/chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome-stable'):
         if Path(cand).exists():
             CHROME_BIN = cand
             break

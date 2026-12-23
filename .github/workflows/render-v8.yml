@@ -12,7 +12,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -24,11 +24,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Chromium + websockets
+      - name: Setup websockets & verify preinstalled Chrome
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq chromium-browser ffmpeg libnss3 libgbm1 libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 || sudo apt-get install -y -qq chromium ffmpeg libnss3 libgbm1 libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2
           pip install --quiet websockets
+          (command -v google-chrome && google-chrome --version) || (/opt/google/chrome/chrome --version)
 
       - name: Render chunk ${{ matrix.chunk }}
         run: |
@@ -62,8 +61,8 @@ jobs:
 
       - name: Install ffmpeg & fonts
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
 
       - name: Verify all 2590 frames present
         run: |
